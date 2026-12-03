@@ -33,20 +33,9 @@
     padding: 0 0 70px;
   }
   .wrap{max-width:560px;margin:0 auto;padding:16px 14px 0;}
-  header.top{
-    text-align:center;
-    padding: 24px 12px 16px;
-  }
-  header.top h1{
-    font-size: clamp(22px, 7vw, 28px);
-    margin:0 0 4px;
-    color: var(--terracotta-dark);
-  }
-  header.top p{
-    margin:0;
-    color: var(--ink-soft);
-    font-size: 14px;
-  }
+  header.top{ text-align:center; padding: 24px 12px 16px; }
+  header.top h1{ font-size: clamp(22px, 7vw, 28px); margin:0 0 4px; color: var(--terracotta-dark); }
+  header.top p{ margin:0; color: var(--ink-soft); font-size: 14px; }
 
   section.block{
     background: var(--paper);
@@ -57,120 +46,71 @@
     border: 1px solid var(--line);
   }
   .block-num{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:28px;height:28px;
-    border-radius:50%;
-    background: var(--terracotta);
-    color:#fff;
-    font-weight:700;
-    font-size:14px;
-    margin-right:8px;
-    flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:28px;height:28px; border-radius:50%;
+    background: var(--terracotta); color:#fff; font-weight:700; font-size:14px;
+    margin-right:8px; flex:none;
   }
-  h2.block-title{
-    margin: 0 0 4px;
-    font-size: 18px;
-    color: var(--terracotta-dark);
-    display:flex;
-    align-items:center;
-  }
-  p.block-hint{
-    margin: 0 0 16px;
-    color: var(--ink-soft);
-    font-size: 13.5px;
-  }
+  h2.block-title{ margin: 0 0 4px; font-size: 18px; color: var(--terracotta-dark); display:flex; align-items:center; }
+  p.block-hint{ margin: 0 0 16px; color: var(--ink-soft); font-size: 13.5px; }
 
-  /* ===== Flashcards (one at a time) ===== */
-  .flash-wrap{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-  }
-  .flash-progress{
-    font-size:13px;
-    color: var(--ink-soft);
-    margin-bottom:10px;
-  }
+  /* ===== Flashcards ===== */
+  .flash-wrap{ display:flex; flex-direction:column; align-items:center; }
+  .flash-progress{ font-size:13px; color: var(--ink-soft); margin-bottom:10px; }
+  .flash-tap-hint{ font-size:12px; color: var(--tan-dark); margin-top:8px; }
   .flashcard{
-    background: var(--cream);
-    border:1px solid var(--line);
+    width:100%; max-width:260px; height:240px;
+    perspective: 1000px;
+    cursor:pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .flashcard-inner{
+    position:relative; width:100%; height:100%;
+    transition: transform .5s;
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner{ transform: rotateY(180deg); }
+  .flashcard-face{
+    position:absolute; inset:0;
+    backface-visibility: hidden;
     border-radius: 14px;
-    width:100%;
-    max-width:260px;
-    padding: 22px 16px 20px;
+    border:1px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: 18px 14px;
     text-align:center;
   }
-  .flashcard svg{width:110px;height:110px;}
-  .flashcard .word{
-    display:block;
-    font-size:26px;
-    font-weight:800;
-    margin-top:8px;
-    color:var(--ink);
-  }
-  .flashcard .ipa{
-    display:block;
-    font-size:13px;
-    color: var(--ink-soft);
-    margin-top:2px;
-  }
-  .flashcard .ru{
-    display:block;
-    font-size:19px;
-    font-weight:700;
-    margin-top:8px;
-    color: var(--terracotta-dark);
-  }
-  .flash-controls{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin-top:16px;
-  }
-  .round-btn{
-    border:none;
-    width:48px;height:48px;
-    border-radius:50%;
-    background: var(--tan);
+  .flashcard-face.front{ background: var(--cream); }
+  .flashcard-face.back{
+    background: var(--terracotta);
     color:#fff;
-    font-size:20px;
-    cursor:pointer;
+    transform: rotateY(180deg);
+  }
+  .flashcard-face svg{width:96px;height:96px;}
+  .flashcard-face .word{ display:block; font-size:25px; font-weight:800; margin-top:6px; color:var(--ink); }
+  .flashcard-face .ipa{ display:block; font-size:13px; color: var(--ink-soft); margin-top:2px; }
+  .flashcard-face.back .ru{ display:block; font-size:26px; font-weight:800; }
+  .flashcard-face.back .word-echo{ display:block; font-size:14px; opacity:.85; margin-top:8px; }
+  .flash-controls{ display:flex; align-items:center; gap:14px; margin-top:16px; }
+  .round-btn{
+    border:none; width:48px;height:48px; border-radius:50%;
+    background: var(--tan); color:#fff; font-size:20px; cursor:pointer;
     display:flex;align-items:center;justify-content:center;
   }
   .round-btn.sound{background: var(--terracotta);}
   .round-btn:disabled{opacity:.35;}
-  .flash-dots{
-    display:flex;
-    gap:6px;
-    margin-top:14px;
-  }
-  .flash-dots span{
-    width:9px;height:9px;border-radius:50%;
-    background: var(--line);
-  }
+  .flash-dots{ display:flex; gap:6px; margin-top:14px; }
+  .flash-dots span{ width:9px;height:9px;border-radius:50%; background: var(--line); }
   .flash-dots span.active{background: var(--terracotta);}
   .flash-dots span.seen{background: var(--tan);}
 
   /* ===== Matching ===== */
   .match-area{display:flex; gap: 16px;}
   .match-col{flex:1; min-width:0;}
-  .match-col h3{
-    font-size:12px; text-transform:uppercase; letter-spacing:.05em;
-    color: var(--ink-soft); margin: 0 0 8px; text-align:center;
-  }
+  .match-col h3{ font-size:12px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-soft); margin: 0 0 8px; text-align:center; }
   .match-item{
-    background: var(--cream);
-    border:2px solid var(--line);
-    border-radius:10px;
-    padding:12px 8px;
-    margin-bottom:9px;
-    cursor:pointer;
-    font-size:15px;
-    font-weight:700;
-    text-align:center;
-    -webkit-tap-highlight-color: transparent;
+    background: var(--cream); border:2px solid var(--line); border-radius:10px;
+    padding:12px 8px; margin-bottom:9px; cursor:pointer; font-size:15px; font-weight:700;
+    text-align:center; -webkit-tap-highlight-color: transparent;
   }
   .match-item.icon-item svg{width:44px;height:44px;display:block;margin:0 auto;}
   .match-item.selected{ border-color: var(--terracotta); background:#fff3ec; }
@@ -180,33 +120,15 @@
   @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
   #matchStatus{text-align:center;color:var(--ink-soft);margin-top:10px;font-size:14px;}
 
-  /* ===== Picture-choice & translate quizzes ===== */
-  .q-card{
-    border-top: 1px dashed var(--line);
-    padding: 16px 0;
-  }
+  /* ===== Picture / word choice quizzes ===== */
+  .q-card{ border-top: 1px dashed var(--line); padding: 16px 0; }
   .q-card:first-of-type{border-top:none;padding-top:2px;}
-  .q-prompt{
-    text-align:center;
-    font-size:20px;
-    font-weight:800;
-    margin-bottom:12px;
-    color: var(--ink);
-  }
+  .q-prompt{ text-align:center; font-size:20px; font-weight:800; margin-bottom:12px; color: var(--ink); }
   .q-prompt.ru{color: var(--terracotta-dark);}
-  .pic-opt-row{
-    display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap:10px;
-  }
+  .pic-opt-row{ display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
   .pic-opt{
-    background: var(--cream);
-    border:2px solid var(--line);
-    border-radius:12px;
-    padding:10px;
-    text-align:center;
-    cursor:pointer;
-    -webkit-tap-highlight-color: transparent;
+    background: var(--cream); border:2px solid var(--line); border-radius:12px;
+    padding:10px; text-align:center; cursor:pointer; -webkit-tap-highlight-color: transparent;
   }
   .pic-opt svg{width:56px;height:56px;}
   .pic-opt.correct{border-color: var(--green); background: var(--green-soft);}
@@ -215,41 +137,65 @@
 
   .word-opt-row{display:flex; flex-wrap:wrap; gap:10px; justify-content:center;}
   .word-opt{
-    border:2px solid var(--line);
-    background: var(--cream);
-    padding: 11px 18px;
-    border-radius: 10px;
-    font-size:16px;
-    font-weight:700;
-    cursor:pointer;
-    -webkit-tap-highlight-color: transparent;
-    min-width:100px;
+    border:2px solid var(--line); background: var(--cream); padding: 11px 18px;
+    border-radius: 10px; font-size:16px; font-weight:700; cursor:pointer;
+    -webkit-tap-highlight-color: transparent; min-width:100px;
   }
   .word-opt.correct{ border-color: var(--green); background: var(--green-soft); color:#3c5c38; }
   .word-opt.wrong{ border-color: var(--red); background: var(--red-soft); color:#8a382a; }
   .word-opt.disabled{pointer-events:none;}
 
-  /* ===== Tracker ===== */
-  .tracker-row{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:9px 4px;
-    border-bottom:1px solid var(--line);
+  /* ===== Listening ===== */
+  .listen-head{ display:flex; justify-content:center; margin-bottom:12px; }
+  .listen-btn{
+    border:none; background: var(--terracotta); color:#fff; font-size:16px; font-weight:700;
+    padding: 12px 22px; border-radius: 999px; cursor:pointer; display:flex; align-items:center; gap:8px;
   }
+
+  /* ===== Unscramble ===== */
+  .scramble-card{ border-top: 1px dashed var(--line); padding: 18px 0; text-align:center; }
+  .scramble-card:first-of-type{border-top:none;padding-top:2px;}
+  .scramble-card svg{width:72px;height:72px;}
+  .scramble-card .ru{ display:block; font-weight:700; color: var(--terracotta-dark); margin:4px 0 12px; font-size:15px;}
+  .slot-row{ display:flex; justify-content:center; gap:5px; flex-wrap:wrap; margin-bottom:14px; min-height:40px; }
+  .slot{
+    width:30px;height:36px; border-bottom:3px solid var(--tan-dark); border-radius:4px;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px;
+    background: var(--cream);
+  }
+  .slot.filled{cursor:pointer;}
+  .tile-row{ display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .tile{
+    width:34px;height:38px; border:2px solid var(--line); border-radius:8px; background:#fff;
+    font-weight:800; font-size:17px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .tile.used{visibility:hidden;}
+  .scramble-actions{display:flex; justify-content:center; gap:10px;}
+  .mini-btn{
+    border:1px solid var(--line); background:var(--paper); color:var(--ink-soft);
+    padding:6px 14px; border-radius:8px; font-size:13px; cursor:pointer;
+  }
+  .scramble-card.solved .slot{border-color: var(--green); color:#3c5c38;}
+  .scramble-msg{font-size:13px; margin-top:8px; min-height:16px; font-weight:700;}
+  .scramble-msg.ok{color: var(--green);}
+  .scramble-msg.bad{color: var(--red);}
+
+  /* ===== Tracker ===== */
+  .tracker-row{ display:flex; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px solid var(--line); }
   .tracker-row:last-child{border-bottom:none;}
   .tracker-row svg{width:34px;height:34px;flex:none;}
-  .tracker-row .tname{
-    flex:1;
-    font-weight:700;
-    font-size:15px;
-  }
-  .tracker-stars{display:flex; gap:3px;}
-  .tracker-stars .star{
-    font-size:18px;
-    color: var(--line);
-  }
+  .tracker-row .tname{ flex:1; font-weight:700; font-size:14px; }
+  .tracker-stars{display:flex; gap:2px; flex-wrap:wrap; max-width:110px;}
+  .tracker-stars .star{ font-size:15px; color: var(--line); }
   .tracker-stars .star.on{color: var(--gold);}
+
+  .score-banner{
+    text-align:center; background: var(--cream); border: 1px dashed var(--tan-dark);
+    border-radius: 12px; padding: 18px; font-size: 16px; font-weight:700; color: var(--terracotta-dark);
+  }
+  .score-banner .big{font-size:30px; display:block; margin-bottom:4px;}
+  .hidden{display:none !important;}
 
   footer.credit{ text-align:center; color: var(--ink-soft); font-size:12px; margin-top: 6px; }
 </style>
@@ -259,16 +205,22 @@
 
   <header class="top">
     <h1>This Is Where We Live</h1>
-    <p>Furniture · Мебель — карточки и упражнения</p>
+    <p>Furniture · Мебель — 8 упражнений + предлоги</p>
   </header>
 
-  <!-- ============ 1. FLASHCARDS ============ -->
+  <!-- 1 -->
   <section class="block">
     <h2 class="block-title"><span class="block-num">1</span>Карточки слов</h2>
-    <p class="block-hint">Смотри картинку, слушай слово, читай перевод. Листай карточки стрелками.</p>
+    <p class="block-hint">Смотри картинку, слушай слово. Нажми на карточку, чтобы перевернуть и увидеть перевод.</p>
     <div class="flash-wrap">
       <div class="flash-progress" id="flashProgress"></div>
-      <div class="flashcard" id="flashCard"></div>
+      <div class="flashcard" id="flashCard">
+        <div class="flashcard-inner" id="flashCardInner">
+          <div class="flashcard-face front" id="flashFront"></div>
+          <div class="flashcard-face back" id="flashBack"></div>
+        </div>
+      </div>
+      <div class="flash-tap-hint">👆 нажми на карточку</div>
       <div class="flash-controls">
         <button class="round-btn" id="flashPrev">←</button>
         <button class="round-btn sound" id="flashSound">🔊</button>
@@ -278,7 +230,7 @@
     </div>
   </section>
 
-  <!-- ============ 2. MATCHING ============ -->
+  <!-- 2 -->
   <section class="block">
     <h2 class="block-title"><span class="block-num">2</span>Собери пару</h2>
     <p class="block-hint">Нажми на слово, потом нажми на нужную картинку.</p>
@@ -289,24 +241,56 @@
     <p id="matchStatus"></p>
   </section>
 
-  <!-- ============ 3. PICK THE PICTURE ============ -->
+  <!-- 3 -->
   <section class="block">
     <h2 class="block-title"><span class="block-num">3</span>Выбери картинку</h2>
     <p class="block-hint">Прочитай слово и найди верную картинку.</p>
     <div id="picQuizWrap"></div>
   </section>
 
-  <!-- ============ 4. TRANSLATE ============ -->
+  <!-- 4 -->
   <section class="block">
     <h2 class="block-title"><span class="block-num">4</span>Переведи слово</h2>
     <p class="block-hint">Прочитай русское слово и выбери английское.</p>
     <div id="translateQuizWrap"></div>
   </section>
 
-  <!-- ============ TRACKER ============ -->
+  <!-- 5 -->
+  <section class="block">
+    <h2 class="block-title"><span class="block-num">5</span>Слушай и выбери</h2>
+    <p class="block-hint">Нажми на кнопку — послушай слово — выбери картинку.</p>
+    <div id="listenQuizWrap"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="block">
+    <h2 class="block-title"><span class="block-num">6</span>Собери слово</h2>
+    <p class="block-hint">Нажимай буквы по порядку, чтобы собрать слово. Нажми на букву в слове, чтобы убрать её.</p>
+    <div id="scrambleWrap"></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="block">
+    <h2 class="block-title"><span class="block-num">7</span>In, on или near?</h2>
+    <p class="block-hint">Выбери верный предлог для каждого словосочетания.</p>
+    <div id="prepBlocks"></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="block">
+    <h2 class="block-title"><span class="block-num">8</span>Дополни предложения</h2>
+    <p class="block-hint">Прочитай предложение из учебника и выбери пропущенное слово.</p>
+    <div id="sentenceBlocks"></div>
+    <div id="finalScore" class="hidden" style="margin-top:16px;"></div>
+    <div style="text-align:center;margin-top:14px;">
+      <button class="listen-btn" onclick="checkAllSentences()">Проверить ✓</button>
+    </div>
+  </section>
+
+  <!-- TRACKER -->
   <section class="block">
     <h2 class="block-title">⭐ Твой трекер слов</h2>
-    <p class="block-hint">Звёздочка загорается за каждое верно выполненное задание с этим словом (максимум 4).</p>
+    <p class="block-hint">Звёздочка загорается за каждое верно выполненное задание с этим словом (максимум 7).</p>
     <div id="trackerWrap"></div>
   </section>
 
@@ -344,7 +328,6 @@ function speak(text){
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
 }
-
 function shuffle(arr){
   const a = arr.slice();
   for(let i=a.length-1;i>0;i--){
@@ -354,25 +337,25 @@ function shuffle(arr){
   return a;
 }
 
-/* ---------- tracker state ---------- */
+/* ---------- tracker (7 word-level tasks) ---------- */
 const tracker = {};
-WORDS.forEach(w => tracker[w.key] = {flash:false, match:false, pic:false, translate:false});
+WORDS.forEach(w => tracker[w.key] = {flash:false, match:false, pic:false, translate:false, listen:false, scramble:false, prep:false});
+const TRACKER_MAX = 7;
 
 function markTracker(key, taskName){
   if(tracker[key]) tracker[key][taskName] = true;
   renderTracker();
 }
-
 function renderTracker(){
   const wrap = document.getElementById('trackerWrap');
   wrap.innerHTML = '';
   WORDS.forEach(w=>{
     const t = tracker[w.key];
-    const count = [t.flash, t.match, t.pic, t.translate].filter(Boolean).length;
+    const count = Object.values(t).filter(Boolean).length;
     const row = document.createElement('div');
     row.className = 'tracker-row';
     let stars = '';
-    for(let i=0;i<4;i++){
+    for(let i=0;i<TRACKER_MAX;i++){
       stars += `<span class="star${i < count ? ' on' : ''}">★</span>`;
     }
     row.innerHTML = `${svgFor(w.key)}<span class="tname">${w.w} — ${w.ru}</span><span class="tracker-stars">${stars}</span>`;
@@ -382,19 +365,23 @@ function renderTracker(){
 renderTracker();
 
 /* ========================================================= */
-/* 1. FLASHCARDS — one at a time */
+/* 1. FLASHCARDS */
 /* ========================================================= */
 let flashIndex = 0;
 const seenFlash = new Set();
-
+const flashCardEl = document.getElementById('flashCard');
 function renderFlash(){
   const w = WORDS[flashIndex];
   document.getElementById('flashProgress').textContent = `Карточка ${flashIndex+1} из ${WORDS.length}`;
-  document.getElementById('flashCard').innerHTML = `
+  flashCardEl.classList.remove('flipped');
+  document.getElementById('flashFront').innerHTML = `
     ${svgFor(w.key)}
     <span class="word">${w.w}</span>
     <span class="ipa">${w.ipa}</span>
+  `;
+  document.getElementById('flashBack').innerHTML = `
     <span class="ru">${w.ru}</span>
+    <span class="word-echo">${w.w}</span>
   `;
   document.getElementById('flashPrev').disabled = flashIndex === 0;
   document.getElementById('flashNext').disabled = flashIndex === WORDS.length - 1;
@@ -403,6 +390,9 @@ function renderFlash(){
   renderFlashDots();
   speak(w.w);
 }
+flashCardEl.addEventListener('click', ()=>{
+  flashCardEl.classList.toggle('flipped');
+});
 function renderFlashDots(){
   const dots = document.getElementById('flashDots');
   dots.innerHTML = '';
@@ -423,19 +413,16 @@ renderFlash();
 /* ========================================================= */
 const matchWordsWrap = document.getElementById('matchWords');
 const matchPicsWrap = document.getElementById('matchPics');
-const wordsOrder = shuffle(WORDS);
-const picsOrder = shuffle(WORDS);
 let selectedWord = null;
 let matchedCount = 0;
-
-wordsOrder.forEach(item=>{
+shuffle(WORDS).forEach(item=>{
   const el = document.createElement('div');
   el.className = 'match-item';
   el.textContent = item.w;
   el.addEventListener('click', ()=> selectWord(el, item));
   matchWordsWrap.appendChild(el);
 });
-picsOrder.forEach(item=>{
+shuffle(WORDS).forEach(item=>{
   const el = document.createElement('div');
   el.className = 'match-item icon-item';
   el.innerHTML = svgFor(item.key);
@@ -469,7 +456,7 @@ function selectPic(el, item){
 }
 
 /* ========================================================= */
-/* 3. PICK THE PICTURE — word shown, choose 1 of 4 pictures */
+/* 3. PICK THE PICTURE */
 /* ========================================================= */
 const picQuizWrap = document.getElementById('picQuizWrap');
 shuffle(WORDS).forEach(correctWord=>{
@@ -482,6 +469,7 @@ shuffle(WORDS).forEach(correctWord=>{
     const btn = document.createElement('div');
     btn.className = 'pic-opt';
     btn.innerHTML = svgFor(opt.key);
+    btn.dataset.key = opt.key;
     btn.addEventListener('click', ()=>{
       if(row.dataset.answered) return;
       row.dataset.answered = '1';
@@ -494,15 +482,13 @@ shuffle(WORDS).forEach(correctWord=>{
         [...row.children].find(c=>c.dataset.key===correctWord.key).classList.add('correct');
       }
     });
-    btn.dataset.key = opt.key;
     row.appendChild(btn);
   });
   picQuizWrap.appendChild(card);
-  speak(correctWord.w);
 });
 
 /* ========================================================= */
-/* 4. TRANSLATE — Russian shown, choose correct English word */
+/* 4. TRANSLATE */
 /* ========================================================= */
 const translateQuizWrap = document.getElementById('translateQuizWrap');
 shuffle(WORDS).forEach(correctWord=>{
@@ -532,6 +518,225 @@ shuffle(WORDS).forEach(correctWord=>{
   });
   translateQuizWrap.appendChild(card);
 });
+
+/* ========================================================= */
+/* 5. LISTEN AND CHOOSE */
+/* ========================================================= */
+const listenQuizWrap = document.getElementById('listenQuizWrap');
+shuffle(WORDS).forEach(correctWord=>{
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  const optionsPool = shuffle([correctWord, ...shuffle(WORDS.filter(w=>w.key!==correctWord.key)).slice(0,3)]);
+  card.innerHTML = `<div class="listen-head"><button class="listen-btn">🔊 Слушай</button></div><div class="pic-opt-row"></div>`;
+  card.querySelector('.listen-btn').addEventListener('click', ()=> speak(correctWord.w));
+  const row = card.querySelector('.pic-opt-row');
+  optionsPool.forEach(opt=>{
+    const btn = document.createElement('div');
+    btn.className = 'pic-opt';
+    btn.innerHTML = svgFor(opt.key);
+    btn.dataset.key = opt.key;
+    btn.addEventListener('click', ()=>{
+      if(row.dataset.answered) return;
+      row.dataset.answered = '1';
+      [...row.children].forEach(c=>c.classList.add('disabled'));
+      if(opt.key === correctWord.key){
+        btn.classList.add('correct');
+        markTracker(correctWord.key, 'listen');
+      } else {
+        btn.classList.add('wrong');
+        [...row.children].find(c=>c.dataset.key===correctWord.key).classList.add('correct');
+      }
+    });
+    row.appendChild(btn);
+  });
+  listenQuizWrap.appendChild(card);
+  speak(correctWord.w);
+});
+
+/* ========================================================= */
+/* 6. UNSCRAMBLE */
+/* ========================================================= */
+const scrambleWrap = document.getElementById('scrambleWrap');
+shuffle(WORDS).forEach(item=>{
+  const letters = item.w.split('');
+  let shuffled;
+  do { shuffled = shuffle(letters); } while(shuffled.join('') === item.w && letters.length > 1);
+
+  const card = document.createElement('div');
+  card.className = 'scramble-card';
+  card.innerHTML = `
+    ${svgFor(item.key)}
+    <span class="ru">${item.ru}</span>
+    <div class="slot-row"></div>
+    <div class="tile-row"></div>
+    <div class="scramble-actions">
+      <button class="mini-btn" data-act="reset">Сбросить</button>
+      <button class="mini-btn" data-act="sound">🔊 Слушай</button>
+    </div>
+    <div class="scramble-msg"></div>
+  `;
+  const slotRow = card.querySelector('.slot-row');
+  const tileRow = card.querySelector('.tile-row');
+  const msg = card.querySelector('.scramble-msg');
+  let placed = [];
+
+  for(let i=0;i<letters.length;i++){
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slotRow.appendChild(slot);
+  }
+  const tileEls = shuffled.map((letter, idx)=>{
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.textContent = letter;
+    tile.dataset.idx = idx;
+    tile.addEventListener('click', ()=>{
+      if(tile.classList.contains('used') || placed.length >= letters.length) return;
+      placed.push({letter, idx});
+      tile.classList.add('used');
+      renderSlots();
+      if(placed.length === letters.length) checkWord();
+    });
+    tileRow.appendChild(tile);
+    return tile;
+  });
+
+  function renderSlots(){
+    [...slotRow.children].forEach((slot, i)=>{
+      if(placed[i]){
+        slot.textContent = placed[i].letter;
+        slot.classList.add('filled');
+      } else {
+        slot.textContent = '';
+        slot.classList.remove('filled');
+      }
+    });
+  }
+  slotRow.addEventListener('click', (e)=>{
+    const slotIdx = [...slotRow.children].indexOf(e.target);
+    if(slotIdx === -1 || !placed[slotIdx] || card.classList.contains('solved')) return;
+    const removed = placed.splice(slotIdx,1)[0];
+    tileEls[removed.idx].classList.remove('used');
+    renderSlots();
+    msg.textContent = '';
+    msg.className = 'scramble-msg';
+  });
+  function checkWord(){
+    const built = placed.map(p=>p.letter).join('');
+    if(built === item.w){
+      msg.textContent = 'Верно! 🎉';
+      msg.className = 'scramble-msg ok';
+      card.classList.add('solved');
+      markTracker(item.key, 'scramble');
+      speak(item.w);
+    } else {
+      msg.textContent = 'Попробуй ещё раз';
+      msg.className = 'scramble-msg bad';
+    }
+  }
+  card.querySelector('[data-act="reset"]').addEventListener('click', ()=>{
+    placed = [];
+    tileEls.forEach(t=>t.classList.remove('used'));
+    renderSlots();
+    msg.textContent = '';
+    msg.className = 'scramble-msg';
+  });
+  card.querySelector('[data-act="sound"]').addEventListener('click', ()=> speak(item.w));
+  scrambleWrap.appendChild(card);
+});
+
+/* ========================================================= */
+/* 7. PREPOSITIONS */
+/* ========================================================= */
+const PREP_ITEMS = [
+  {key:"sofa", phrase:"___ the sofa", answer:"on", ru:"на диване", options:["on","in","near","under"]},
+  {key:"chair", phrase:"___ the chair", answer:"on", ru:"на стуле", options:["on","in","near","under"]},
+  {key:"armchair", phrase:"___ the armchair", answer:"in", ru:"в кресле", options:["in","on","near","under"]},
+  {key:"bookcase", phrase:"___ the bookcase", answer:"in", ru:"в книжном шкафу", options:["in","on","near","under"]},
+  {key:"cupboard", phrase:"___ the cupboard", answer:"near", ru:"около шкафа", options:["near","in","on","under"]},
+  {key:"picture", phrase:"___ the picture", answer:"near", ru:"около картины", options:["near","in","on","under"]}
+];
+const prepBlocks = document.getElementById('prepBlocks');
+shuffle(PREP_ITEMS).forEach(q=>{
+  const block = document.createElement('div');
+  block.className = 'q-card';
+  block.innerHTML = `<div class="q-text" style="font-size:17px;margin-bottom:10px;text-align:center;"><strong>${q.phrase}</strong> — <em>${q.ru}</em></div>
+    <div class="word-opt-row"></div>`;
+  const row = block.querySelector('.word-opt-row');
+  shuffle(q.options).forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'word-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=>{
+      if(row.dataset.answered) return;
+      row.dataset.answered = '1';
+      [...row.children].forEach(b=>b.classList.add('disabled'));
+      if(opt === q.answer){
+        btn.classList.add('correct');
+        markTracker(q.key, 'prep');
+      } else {
+        btn.classList.add('wrong');
+        [...row.children].find(b=>b.textContent===q.answer).classList.add('correct');
+      }
+    });
+    row.appendChild(btn);
+  });
+  prepBlocks.appendChild(block);
+});
+
+/* ========================================================= */
+/* 8. SENTENCES */
+/* ========================================================= */
+const SENTENCES = [
+  { text:"I can see a small ball ___ the sofa.", answer:"under", options:["under","on","in","near"] },
+  { text:"The bookcase is ___ the wall.", answer:"near", options:["near","in","on","under"] },
+  { text:"We've got a picture in the ___.", answer:"hall", options:["hall","sofa","cupboard","chair"] }
+];
+const sentenceBlocks = document.getElementById('sentenceBlocks');
+SENTENCES.forEach((q, idx)=>{
+  const block = document.createElement('div');
+  block.className = 'q-card';
+  block.innerHTML = `<div style="font-size:16px;margin-bottom:10px;">${idx+1}. ${q.text.replace('___','<strong style="color:var(--terracotta-dark);">?</strong>')}</div>
+    <div class="word-opt-row" data-answer="${q.answer}"></div>`;
+  const row = block.querySelector('.word-opt-row');
+  shuffle(q.options).forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'word-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=> handleSentenceAnswer(btn, row, opt, q.answer, block));
+    row.appendChild(btn);
+  });
+  sentenceBlocks.appendChild(block);
+});
+function handleSentenceAnswer(btn, row, chosen, answer, block){
+  if(row.dataset.answered) return;
+  row.dataset.answered = '1';
+  [...row.children].forEach(b=>b.classList.add('disabled'));
+  if(chosen === answer){
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+    [...row.children].find(b=>b.textContent===answer).classList.add('correct');
+  }
+}
+function checkAllSentences(){
+  const rows = document.querySelectorAll('#sentenceBlocks .word-opt-row');
+  const unanswered = [...rows].filter(r=>!r.dataset.answered);
+  if(unanswered.length){
+    alert('Сначала ответь на все предложения выше 🙂');
+    return;
+  }
+  let correct = 0;
+  rows.forEach(r=>{
+    const answer = r.dataset.answer;
+    const rightBtn = [...r.children].find(b=>b.textContent===answer);
+    if(rightBtn && rightBtn.classList.contains('correct')) correct++;
+  });
+  const total = rows.length;
+  const box = document.getElementById('finalScore');
+  box.classList.remove('hidden');
+  box.innerHTML = `<div class="score-banner"><span class="big">${correct} / ${total}</span>${correct===total ? 'Отлично! Все предложения верны 🎉' : 'Хорошая попытка! Проверь правильные ответы выше.'}</div>`;
+}
 </script>
 </body>
 </html>
