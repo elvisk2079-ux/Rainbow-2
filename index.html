@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Furniture — Мебель</title>
+<style>
+  :root{
+    --cream:#faf4ea;
+    --paper:#fffdf9;
+    --ink:#3b2f27;
+    --ink-soft:#6b5c4f;
+    --tan:#c9a26a;
+    --tan-dark:#a97f45;
+    --terracotta:#c0694a;
+    --terracotta-dark:#9c4f35;
+    --green:#5f8d5a;
+    --green-soft:#eaf3e6;
+    --red:#c0503f;
+    --red-soft:#fbe9e5;
+    --line:#e7dac6;
+    --shadow: 0 2px 10px rgba(59,47,39,0.08);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height:1.5;
+    padding: 0 0 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 0;}
+  header.top{
+    text-align:center;
+    padding: 28px 16px 20px;
+  }
+  header.top h1{
+    font-size: clamp(22px, 5vw, 30px);
+    margin:0 0 6px;
+    color: var(--terracotta-dark);
+    letter-spacing: 0.3px;
+  }
+  header.top p{
+    margin:0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  nav.steps{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin: 18px 0 6px;
+  }
+  nav.steps button{
+    border:none;
+    background: var(--paper);
+    border:1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  nav.steps button.active{
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color:#fff;
+    font-weight:600;
+  }
+  section.panel{
+    display:none;
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 18px 26px;
+    margin: 14px 0 20px;
+    border: 1px solid var(--line);
+  }
+  section.panel.active{display:block;}
+  h2.panel-title{
+    margin: 0 0 4px;
+    font-size: 19px;
+    color: var(--terracotta-dark);
+  }
+  p.panel-hint{
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  /* ===== Section 1: word cards ===== */
+  .card-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:12px;
+  }
+  @media (min-width:520px){
+    .card-grid{grid-template-columns: repeat(3, 1fr);}
+  }
+  .wcard{
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 10px 14px;
+    text-align:center;
+    cursor:pointer;
+    user-select:none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .wcard:active{transform: scale(0.97);}
+  .wcard svg{width:64px;height:64px;}
+  .wcard .word{
+    display:block;
+    font-weight:700;
+    font-size:16px;
+    margin-top:6px;
+    color: var(--ink);
+  }
+  .wcard .ipa{
+    display:block;
+    font-size:12px;
+    color: var(--ink-soft);
+    margin-top:2px;
+  }
+  .wcard .playhint{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    margin-top:8px;
+    font-size:12px;
+    color: var(--tan-dark);
+  }
+
+  /* ===== Section 2: matching ===== */
+  .match-area{
+    display:flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .match-col{flex:1 1 140px; min-width:140px;}
+  .match-col h3{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+  }
+  .match-item{
+    background: var(--cream);
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:12px 10px;
+    margin-bottom:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    text-align:center;
+    -webkit-tap-highlight-color: transparent;
+    transition: all .12s ease;
+  }
+  .match-item.icon-item svg{width:46px;height:46px;display:block;margin:0 auto;}
+  .match-item.selected{
+    border-color: var(--terracotta);
+    background:#fff3ec;
+  }
+  .match-item.correct{
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #3c5c38;
+  }
+  .match-item.wrong{
+    border-color: var(--red);
+    background: var(--red-soft);
+    animation: shake .3s;
+  }
+  .match-item.done{
+    opacity:.45;
+    cursor:default;
+    pointer-events:none;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    75%{transform:translateX(5px);}
+  }
+
+  /* ===== Section 3 & 4: gap-fill / quiz ===== */
+  .q-block{
+    border-top: 1px dashed var(--line);
+    padding: 18px 0;
+  }
+  .q-block:first-of-type{border-top:none; padding-top:4px;}
+  .q-text{
+    font-size:16px;
+    margin-bottom:12px;
+  }
+  .q-text .blank{
+    display:inline-block;
+    min-width:90px;
+    border-bottom: 2px solid var(--tan-dark);
+    text-align:center;
+    font-weight:700;
+    color: var(--terracotta-dark);
+  }
+  .opt-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .opt-btn{
+    border: 2px solid var(--line);
+    background: var(--cream);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: all .12s ease;
+    min-width: 72px;
+  }
+  .opt-btn.correct{
+    border-color: var(--green);
+    background: var(--green-soft);
+    color:#3c5c38;
+  }
+  .opt-btn.wrong{
+    border-color: var(--red);
+    background: var(--red-soft);
+    color:#8a382a;
+  }
+  .opt-btn.disabled{pointer-events:none;}
+  .feedback-icon{font-weight:700; margin-left:4px;}
+
+  /* nav buttons */
+  .panel-nav{
+    display:flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  .btn{
+    border:none;
+    background: var(--terracotta);
+    color:#fff;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .btn.secondary{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .btn:disabled{opacity:.4; cursor:default;}
+
+  .score-banner{
+    text-align:center;
+    background: var(--cream);
+    border: 1px dashed var(--tan-dark);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 17px;
+    font-weight:700;
+    color: var(--terracotta-dark);
+  }
+  .score-banner .big{font-size:34px; display:block; margin-bottom:4px;}
+
+  .hidden{display:none !important;}
+
+  footer.credit{
+    text-align:center;
+    color: var(--ink-soft);
+    font-size:12px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>This Is Where We Live</h1>
+    <p>Furniture · Мебель — интерактивные упражнения к упр. 2 (стр. 29)</p>
+  </header>
+
+  <nav class="steps">
+    <button data-step="1" class="active">1. Новые слова</button>
+    <button data-step="2">2. Найди пару</button>
+    <button data-step="3">3. In / on / near</button>
+    <button data-step="4">4. Предложения</button>
+  </nav>
+
+  <!-- ===================== STEP 1 ===================== -->
+  <section class="panel active" id="panel-1">
+    <h2 class="panel-title">Узнаём новое</h2>
+    <p class="panel-hint">Нажми на карточку, чтобы услышать слово. Прочитай его вслух вслед за голосом.</p>
+    <div class="card-grid" id="wordGrid"></div>
+    <div class="panel-nav">
+      <span></span>
+      <button class="btn" onclick="goStep(2)">Дальше →</button>
+    </div>
+  </section>
+
+  <!-- ===================== STEP 2 ===================== -->
+  <section class="panel" id="panel-2">
+    <h2 class="panel-title">Выбери из списка — найди пару</h2>
+    <p class="panel-hint">Сначала нажми на слово слева, затем на нужную картинку справа.</p>
+    <div class="match-area">
+      <div class="match-col">
+        <h3>Слово</h3>
+        <div id="matchWords"></div>
+      </div>
+      <div class="match-col">
+        <h3>Картинка</h3>
+        <div id="matchPics"></div>
+      </div>
+    </div>
+    <p id="matchStatus" style="text-align:center;color:var(--ink-soft);margin-top:6px;"></p>
+    <div class="panel-nav">
+      <button class="btn secondary" onclick="goStep(1)">← Назад</button>
+      <button class="btn" id="step2next" onclick="goStep(3)" disabled>Дальше →</button>
+    </div>
+  </section>
+
+  <!-- ===================== STEP 3 ===================== -->
+  <section class="panel" id="panel-3">
+    <h2 class="panel-title">In, on, near, under?</h2>
+    <p class="panel-hint">Выбери верный предлог для каждого словосочетания.</p>
+    <div id="prepBlocks"></div>
+    <div class="panel-nav">
+      <button class="btn secondary" onclick="goStep(2)">← Назад</button>
+      <button class="btn" id="step3next" onclick="goStep(4)" disabled>Дальше →</button>
+    </div>
+  </section>
+
+  <!-- ===================== STEP 4 ===================== -->
+  <section class="panel" id="panel-4">
+    <h2 class="panel-title">Прочитай и дополни предложения</h2>
+    <p class="panel-hint">Вставь пропущенное слово — предлог или предмет мебели.</p>
+    <div id="sentenceBlocks"></div>
+    <div id="finalScore" class="hidden" style="margin-top:18px;"></div>
+    <div class="panel-nav">
+      <button class="btn secondary" onclick="goStep(3)">← Назад</button>
+      <button class="btn" id="checkSentences" onclick="checkAllSentences()">Проверить</button>
+    </div>
+  </section>
+
+  <footer class="credit">Чемоданчик учителя английского · This Is Where We Live, p.29</footer>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const WORDS = [
+  {w:"sofa", ipa:"/ˈsəʊfə/", ru:"диван", svg:"sofa"},
+  {w:"chair", ipa:"/tʃeə/", ru:"стул", svg:"chair"},
+  {w:"armchair", ipa:"/ˈɑːmˌtʃeə/", ru:"кресло", svg:"armchair"},
+  {w:"bookcase", ipa:"/ˈbʊkkeɪs/", ru:"книжный шкаф", svg:"bookcase"},
+  {w:"picture", ipa:"/ˈpɪktʃə/", ru:"картина", svg:"picture"},
+  {w:"cupboard", ipa:"/ˈkʌbəd/", ru:"шкаф, сервант", svg:"cupboard"}
+];
+
+/* ---------- simple flat SVG icons (no copyrighted art, original line drawings) ---------- */
+function svgFor(name){
+  const icons = {
+    sofa: `<svg viewBox="0 0 100 100"><rect x="10" y="45" width="80" height="30" rx="8" fill="#c9a26a"/><rect x="10" y="30" width="18" height="30" rx="8" fill="#a97f45"/><rect x="72" y="30" width="18" height="30" rx="8" fill="#a97f45"/><rect x="18" y="32" width="64" height="18" rx="7" fill="#dcb989"/><rect x="10" y="70" width="10" height="14" rx="2" fill="#7a5a34"/><rect x="80" y="70" width="10" height="14" rx="2" fill="#7a5a34"/></svg>`,
+    chair: `<svg viewBox="0 0 100 100"><rect x="30" y="15" width="40" height="42" rx="4" fill="#b8835a"/><rect x="34" y="20" width="32" height="6" fill="#8e6239"/><rect x="34" y="30" width="32" height="6" fill="#8e6239"/><rect x="34" y="40" width="32" height="6" fill="#8e6239"/><rect x="26" y="55" width="48" height="10" rx="3" fill="#c9a26a"/><rect x="30" y="65" width="7" height="25" fill="#8e6239"/><rect x="63" y="65" width="7" height="25" fill="#8e6239"/></svg>`,
+    armchair: `<svg viewBox="0 0 100 100"><rect x="18" y="38" width="64" height="32" rx="10" fill="#a4603a"/><rect x="10" y="28" width="16" height="42" rx="8" fill="#8a4c2c"/><rect x="74" y="28" width="16" height="42" rx="8" fill="#8a4c2c"/><rect x="26" y="25" width="48" height="25" rx="9" fill="#bc7148"/><rect x="18" y="68" width="8" height="12" rx="2" fill="#5e3a22"/><rect x="74" y="68" width="8" height="12" rx="2" fill="#5e3a22"/></svg>`,
+    bookcase: `<svg viewBox="0 0 100 100"><rect x="18" y="12" width="64" height="76" rx="3" fill="#6b4a30"/><rect x="24" y="18" width="52" height="30" fill="#4a3220"/><rect x="24" y="52" width="52" height="30" fill="#4a3220"/><rect x="28" y="21" width="5" height="24" fill="#c0694a"/><rect x="35" y="21" width="5" height="24" fill="#c9a26a"/><rect x="42" y="21" width="5" height="24" fill="#5f8d5a"/><rect x="49" y="21" width="5" height="24" fill="#c0694a"/><rect x="28" y="55" width="5" height="24" fill="#c9a26a"/><rect x="35" y="55" width="5" height="24" fill="#5f8d5a"/><rect x="42" y="55" width="5" height="24" fill="#c0694a"/></svg>`,
+    picture: `<svg viewBox="0 0 100 100"><rect x="14" y="18" width="72" height="56" rx="2" fill="#c9a26a"/><rect x="22" y="26" width="56" height="40" fill="#f3ead8"/><path d="M26 58 L40 40 L52 52 L62 36 L74 58 Z" fill="#5f8d5a" opacity="0.8"/><circle cx="66" cy="34" r="5" fill="#dcb24a"/></svg>`,
+    cupboard: `<svg viewBox="0 0 100 100"><rect x="16" y="10" width="68" height="78" rx="3" fill="#8a5a34"/><rect x="21" y="16" width="29" height="66" fill="#5c3c22"/><rect x="50" y="16" width="29" height="66" fill="#6b4830"/><circle cx="46" cy="48" r="2.4" fill="#dcb989"/><circle cx="54" cy="48" r="2.4" fill="#dcb989"/></svg>`
+  };
+  return icons[name] || "";
+}
+
+/* ========================================================= */
+/* STEP 1 — word cards with speech */
+/* ========================================================= */
+const wordGrid = document.getElementById('wordGrid');
+WORDS.forEach(item=>{
+  const card = document.createElement('div');
+  card.className = 'wcard';
+  card.innerHTML = `${svgFor(item.svg)}<span class="word">${item.w}</span><span class="ipa">${item.ipa} — ${item.ru}</span><span class="playhint">🔊 нажми, чтобы услышать</span>`;
+  card.addEventListener('click', ()=> speak(item.w));
+  wordGrid.appendChild(card);
+});
+
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB';
+  u.rate = 0.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+/* ========================================================= */
+/* STEP 2 — matching game */
+/* ========================================================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+const matchWordsWrap = document.getElementById('matchWords');
+const matchPicsWrap = document.getElementById('matchPics');
+const wordsOrder = shuffle(WORDS);
+const picsOrder = shuffle(WORDS);
+let selectedWord = null;
+let matchedCount = 0;
+
+wordsOrder.forEach(item=>{
+  const el = document.createElement('div');
+  el.className = 'match-item';
+  el.textContent = item.w;
+  el.dataset.key = item.w;
+  el.addEventListener('click', ()=> selectWord(el, item));
+  matchWordsWrap.appendChild(el);
+});
+
+picsOrder.forEach(item=>{
+  const el = document.createElement('div');
+  el.className = 'match-item icon-item';
+  el.innerHTML = svgFor(item.svg);
+  el.dataset.key = item.w;
+  el.addEventListener('click', ()=> selectPic(el, item));
+  matchPicsWrap.appendChild(el);
+});
+
+function selectWord(el, item){
+  if(el.classList.contains('done')) return;
+  document.querySelectorAll('#matchWords .match-item').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedWord = {el, item};
+  speak(item.w);
+}
+
+function selectPic(el, item){
+  if(!selectedWord || el.classList.contains('done')) return;
+  if(selectedWord.item.w === item.w){
+    selectedWord.el.classList.remove('selected');
+    selectedWord.el.classList.add('correct','done');
+    el.classList.add('correct','done');
+    matchedCount++;
+    document.getElementById('matchStatus').textContent = `Верно! ${matchedCount} из ${WORDS.length}`;
+    if(matchedCount === WORDS.length){
+      document.getElementById('matchStatus').textContent = `Отлично! Все пары найдены: ${WORDS.length}/${WORDS.length} 🎉`;
+      document.getElementById('step2next').disabled = false;
+    }
+  } else {
+    el.classList.add('wrong');
+    setTimeout(()=> el.classList.remove('wrong'), 350);
+  }
+  selectedWord = null;
+}
+
+/* ========================================================= */
+/* STEP 3 — prepositions */
+/* ========================================================= */
+const PREP_ITEMS = [
+  {phrase:"___ the sofa", answer:"on", ru:"на диване", options:["on","in","near","under"]},
+  {phrase:"___ the chair", answer:"on", ru:"на стуле", options:["on","in","near","under"]},
+  {phrase:"___ the armchair", answer:"in", ru:"в кресле", options:["in","on","near","under"]},
+  {phrase:"___ the bookcase", answer:"in", ru:"в книжном шкафу", options:["in","on","near","under"]},
+  {phrase:"___ the cupboard", answer:"near", ru:"около шкафа", options:["near","in","on","under"]},
+  {phrase:"___ the picture", answer:"near", ru:"около картины", options:["near","in","on","under"]}
+];
+
+const prepBlocks = document.getElementById('prepBlocks');
+let prepCorrectCount = 0;
+PREP_ITEMS.forEach((q, idx)=>{
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  block.innerHTML = `
+    <div class="q-text"><span class="blank">${q.phrase}</span> — <em>${q.ru}</em></div>
+    <div class="opt-row" data-idx="${idx}"></div>
+  `;
+  const optRow = block.querySelector('.opt-row');
+  shuffle(q.options).forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=>{
+      const row = optRow;
+      if(row.dataset.answered) return;
+      if(opt === q.answer){
+        btn.classList.add('correct');
+        btn.innerHTML = opt + ' <span class="feedback-icon">✓</span>';
+        prepCorrectCount++;
+      } else {
+        btn.classList.add('wrong');
+        btn.innerHTML = opt + ' <span class="feedback-icon">✗</span>';
+        [...row.children].find(b=>b.textContent.trim()===q.answer).classList.add('correct');
+      }
+      row.dataset.answered = "1";
+      [...row.children].forEach(b=>b.classList.add('disabled'));
+      if(prepCorrectCount + (row.dataset.wrongCounted?0:0) >= 0){
+        checkPrepDone();
+      }
+    });
+    optRow.appendChild(btn);
+  });
+  prepBlocks.appendChild(block);
+});
+
+function checkPrepDone(){
+  const rows = document.querySelectorAll('#prepBlocks .opt-row');
+  const answered = [...rows].every(r=>r.dataset.answered);
+  if(answered){
+    document.getElementById('step3next').disabled = false;
+  }
+}
+
+/* ========================================================= */
+/* STEP 4 — full sentences, gap fill */
+/* ========================================================= */
+const SENTENCES = [
+  {
+    text:"I can see a small ball ___ the sofa.",
+    answer:"under",
+    options:["under","on","in","near"]
+  },
+  {
+    text:"The bookcase is ___ the wall.",
+    answer:"near",
+    options:["near","in","on","under"]
+  },
+  {
+    text:"We've got a picture in the ___.",
+    answer:"hall",
+    options:["hall","sofa","cupboard","chair"]
+  }
+];
+
+const sentenceBlocks = document.getElementById('sentenceBlocks');
+SENTENCES.forEach((q, idx)=>{
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  block.innerHTML = `<div class="q-text">${idx+1}. ${q.text.replace('___','<span class="blank">?</span>')}</div>
+    <div class="opt-row" data-idx="${idx}" data-answer="${q.answer}"></div>`;
+  const optRow = block.querySelector('.opt-row');
+  shuffle(q.options).forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=> handleSentenceAnswer(btn, optRow, opt, q.answer, block, q.text));
+    optRow.appendChild(btn);
+  });
+  sentenceBlocks.appendChild(block);
+});
+
+function handleSentenceAnswer(btn, row, chosen, answer, block, fullTextTemplate){
+  if(row.dataset.answered) return;
+  row.dataset.answered = "1";
+  const qTextEl = block.querySelector('.q-text');
+  if(chosen === answer){
+    btn.classList.add('correct');
+    btn.innerHTML = chosen + ' <span class="feedback-icon">✓</span>';
+  } else {
+    btn.classList.add('wrong');
+    btn.innerHTML = chosen + ' <span class="feedback-icon">✗</span>';
+    [...row.children].find(b=>b.textContent.trim()===answer).classList.add('correct');
+  }
+  [...row.children].forEach(b=>b.classList.add('disabled'));
+  qTextEl.innerHTML = qTextEl.innerHTML.replace('<span class="blank">?</span>', `<span class="blank">${answer}</span>`);
+}
+
+function checkAllSentences(){
+  const rows = document.querySelectorAll('#sentenceBlocks .opt-row');
+  let unanswered = [...rows].filter(r=>!r.dataset.answered);
+  if(unanswered.length){
+    alert('Сначала ответь на все предложения выше 🙂');
+    return;
+  }
+  let correct = 0;
+  rows.forEach(r=>{
+    const answer = r.dataset.answer;
+    const rightBtn = [...r.children].find(b=>b.textContent.trim().startsWith(answer));
+    if(rightBtn && rightBtn.classList.contains('correct') && !rightBtn.classList.contains('wrong')) correct++;
+  });
+  const total = rows.length;
+  const box = document.getElementById('finalScore');
+  box.classList.remove('hidden');
+  box.innerHTML = `<div class="score-banner"><span class="big">${correct} / ${total}</span>${correct===total ? 'Отлично! Все предложения верны 🎉' : 'Хорошая попытка! Проверь правильные ответы выше.'}</div>`;
+}
+
+/* ========================================================= */
+/* step navigation */
+/* ========================================================= */
+function goStep(n){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  document.querySelectorAll('nav.steps button').forEach(b=> b.classList.toggle('active', Number(b.dataset.step)===n));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('nav.steps button').forEach(b=>{
+  b.addEventListener('click', ()=> goStep(Number(b.dataset.step)));
+});
+</script>
+</body>
+</html>
